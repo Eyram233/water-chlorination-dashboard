@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chlorine Dosage Dashboard</title>
+    <!-- Link to external CSS for styling -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Google Fonts for modern typography -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Chart.js library for rendering the chart (Local copy for offline use) -->
+    <script src="chart.js"></script>
+</head>
+
+<body>
+    <div class="dashboard-container">
+        <!-- Dashboard Header -->
+        <header class="header">
+            <h1>Chlorine Dosage Dashboard</h1>
+            <p>Calculate and visualize chlorine dosage for water treatment effortlessly.</p>
+        </header>
+
+        <main class="main-content">
+            <!-- Left Panel: Input Section -->
+            <section class="input-section glass-panel">
+                <h2>Parameters</h2>
+
+                <!-- The Form triggers the JS calculation on submit -->
+                <form id="calc-form">
+                    <div class="input-group">
+                        <label for="flow">Water Flow (m&sup3;/day)</label>
+                        <input type="number" id="flow" step="any" required placeholder="e.g. 500">
+                    </div>
+
+                    <div class="input-group">
+                        <label for="dose">Chlorine Dose (mg/L)</label>
+                        <input type="number" id="dose" step="any" required placeholder="e.g. 2.5">
+                    </div>
+
+                    <div class="input-group">
+                        <label for="strength">Chlorine Strength (%)</label>
+                        <input type="number" id="strength" step="any" required placeholder="e.g. 12.5" min="0.1"
+                            max="100">
+                    </div>
+
+                    <div class="input-group">
+                        <label for="days">Number of Days</label>
+                        <input type="number" id="days" required placeholder="1 to 5" min="1" max="5">
+                    </div>
+
+                    <button type="submit" class="btn-primary">Calculate</button>
+                    <!-- Container for any validation errors -->
+                    <div id="error-message" class="error-message"></div>
+                </form>
+            </section>
+
+            <!-- Right Panel: Results Section (Hidden until calculated) -->
+            <section class="results-section" id="results" style="display: none;">
+
+                <!-- Summary Cards Row -->
+                <div class="summary-cards">
+                    <div class="card glass-panel">
+                        <div class="card-icon">💧</div>
+                        <div class="card-content">
+                            <h3>Average Flow</h3>
+                            <p id="avg-flow-result">0 m&sup3;/day</p>
+                        </div>
+                    </div>
+                    <div class="card glass-panel">
+                        <div class="card-icon">🧪</div>
+                        <div class="card-content">
+                            <h3>Total Chlorine Used</h3>
+                            <p id="total-chlorine-result">0 kg</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Chart Container -->
+                <div class="chart-container glass-panel">
+                    <h2>Flow vs Day</h2>
+                    <canvas id="flowChart"></canvas>
+                </div>
+
+                <!-- Data Table Container -->
+                <div class="table-container glass-panel">
+                    <h2>Daily Breakdown Table</h2>
+                    <table id="results-table">
+                        <thead>
+                            <tr>
+                                <th>Day</th>
+                                <th>Flow (m&sup3;/day)</th>
+                                <th>Chlorine (kg)</th>
+                                <th>Solution (L)</th>
+                            </tr>
+                        </thead>
+                        <tbody id="table-body">
+                            <!-- Rows injected by JavaScript dynamically -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Link to our JavaScript file containing the logic -->
+    <script src="script.js"></script>
+</body>
+
+</html>
